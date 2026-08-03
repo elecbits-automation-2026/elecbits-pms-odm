@@ -1,6 +1,16 @@
 import { createClient } from "@supabase/supabase-js";
 
-export const supabase = createClient(
-  "https://ngxdukdmudtebykmihgw.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5neGR1a2RtdWR0ZWJ5a21paGd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2OTU3MjMsImV4cCI6MjA5MDI3MTcyM30.i4QTf0nC_zvO5YtpdXNGQPMcib_yWeMbCXz9PNsL15s"
-);
+// Credentials are read from Vite env vars (set them in .env.local, then
+// restart the dev server). See .env.local.example for the required keys.
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    "Supabase is not configured. Set VITE_SUPABASE_URL and " +
+      "VITE_SUPABASE_ANON_KEY in .env.local (see .env.local.example), " +
+      "then restart the dev server.",
+  );
+}
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
